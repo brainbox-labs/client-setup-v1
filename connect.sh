@@ -15,7 +15,7 @@
 # Usage: bash connect.sh
 
 set -euo pipefail
-source .env
+set -a; source .env; set +a
 
 ORG="${BRAINBOX_ORG:?Set BRAINBOX_ORG in .env}"
 PROJECT="${BRAINBOX_PROJECT:?Set BRAINBOX_PROJECT in .env}"
@@ -39,8 +39,8 @@ else
 fi
 
 # ── Ingest ────────────────────────────────────────────────────────────────────
-# Add --review to stop before publishing and approve later with:
-#   brainbox repo meta approve
+# Add --review to stop before publishing. It prints a context ID (ctx_…); approve with:
+#   brainbox repo meta approve <context-id>   # needs CLI >= 0.20.12
 echo "Ingesting database (this can take a few minutes)…"
 brainbox ingest "$DB_URL" --org "$ORG" --project "$PROJECT"
 
