@@ -28,15 +28,17 @@ echo " Org:     $ORG"
 echo " Project: $PROJECT"
 echo ""
 
-if command -v brainbox &> /dev/null; then
-  echo "Using global brainbox CLI"
-elif [ -f "./node_modules/.bin/brainbox" ]; then
-  export PATH="$PATH:./node_modules/.bin"
+# Prefer the CLI pinned in package-lock.json over any global install.
+if [ -x "./node_modules/.bin/brainbox" ]; then
+  export PATH="$PWD/node_modules/.bin:$PATH"
   echo "Using local brainbox CLI from node_modules"
+elif command -v brainbox &> /dev/null; then
+  echo "Using global brainbox CLI (run npm install to use the pinned version)"
 else
   echo "Error: brainbox CLI not found. Run: npm install"
   exit 1
 fi
+echo "brainbox $(brainbox --version)"
 
 # ── Ingest ────────────────────────────────────────────────────────────────────
 # Add --review to stop before publishing. It prints a context ID (ctx_…); approve with:
