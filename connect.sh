@@ -41,7 +41,7 @@ fi
 # ── Ingest ────────────────────────────────────────────────────────────────────
 # Add --review to stop before publishing and approve later with:
 #   brainbox repo meta approve
-echo "Ingesting database (~2-5 min)…"
+echo "Ingesting database (this can take a few minutes)…"
 brainbox ingest "$DB_URL" --org "$ORG" --project "$PROJECT"
 
 echo ""
