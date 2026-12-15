@@ -34,7 +34,7 @@ Only set up the MCP server for the scope(s) you actually need — the configs fo
 
 ## Installation
 
-Requires Node >=24.
+Requires Node >=22.
 
 1. **Copy and configure the environment file:**
 
