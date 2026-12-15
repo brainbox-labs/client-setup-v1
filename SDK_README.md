@@ -93,7 +93,7 @@ Nine read verbs that map 1:1 to the hosted BrainBox MCP tools:
 ```typescript
 const index   = await brain.recall.get_index();
 const recent  = await brain.recall.get_recent_changes();
-const learn   = await brain.recall.get_learnings();
+const learn   = await brain.recall.list_learnings();
 
 const domain  = await brain.recall.recall_domain({ query: 'orders' });
 const traces  = await brain.recall.recall_traces({ entity: 'order', limit: 5 });
@@ -131,7 +131,7 @@ for (const block of response.content) {
 Two write verbs for saving learnings and processing events:
 
 ```typescript
-await brain.update.save_learning({
+await brain.update.create_learning({
   rule: 'Returns over 30 days are written off, not refunded.',
 });
 

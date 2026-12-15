@@ -3,7 +3,7 @@
  *
  * Shows the full loop:
  *   brain.ingest  → get a baseline answer
- *   brain.update.save_learning  → add a correction or nuance
+ *   brain.update.create_learning  → add a correction or nuance
  *   brain.recall.research_task  → verify the brain now knows the corrected fact
  *
  * Usage:
@@ -62,7 +62,7 @@ console.log('\n── Step 3: correct ──────────────
 const correction = 'Credit card refunds take 5-10 business days for domestic cards, but 10-15 business days for international cards.';
 console.log(`  Learning: "${correction}"`);
 
-await brain.update.save_learning({
+await brain.update.create_learning({
   queryContext: question,
   priorAnswer: '5-10 business days',
   correctAnswer: '5-10 business days for domestic cards; 10-15 business days for international cards',
@@ -75,7 +75,7 @@ console.log('  Saved.');
 // --- Step 4: confirm learning is visible ---
 
 console.log('\n── Step 4: confirm learning saved ──────────────');
-const learnings = await brain.recall.get_learnings() as { rules?: unknown[]; corrections?: { insight?: string; context?: string; entity?: string }[] };
+const learnings = await brain.recall.list_learnings() as { rules?: unknown[]; corrections?: { insight?: string; context?: string; entity?: string }[] };
 const saved = learnings?.corrections?.find(l => l.insight?.includes('international'));
 console.log(saved ? `  ✓ learning visible: "${saved.insight}"` : '  ✗ learning not yet visible');
 console.log(`  (${learnings?.rules?.length ?? 0} rules, ${learnings?.corrections?.length ?? 0} corrections)`);
