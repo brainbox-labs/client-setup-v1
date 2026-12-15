@@ -34,6 +34,8 @@ Only set up the MCP server for the scope(s) you actually need — the configs fo
 
 ## Installation
 
+Requires Node >=22.3.
+
 1. **Copy and configure the environment file:**
 
    ```bash
@@ -75,6 +77,8 @@ npx brainbox ingest "$DATABASE_URL" --org "$BRAINBOX_ORG" --project "$BRAINBOX_P
 With `--review`, ingest stops before publishing and prints a context ID (`ctx_…`); approve it with `npx brainbox repo meta approve <context-id>` (needs CLI ≥ 0.20.12).
 
 > **Postgres:** use `postgres://user:pass@host:5432/dbname` as `DATABASE_URL`, e.g. `postgres://analyst:secret@db.internal:5432/analytics`.
+>
+> **Two databases in one project?** Each source is labelled with its database name by default; if the names collide, pass a distinct `--source-name <label>` (letters, digits, `_ . -`; never a URL) to `brainbox ingest` (needs CLI ≥ 0.20.14).
 >
 > **Athena:** use a native `athena://<region>/<database>?catalog=AwsDataCatalog&workgroup=primary&output=s3://your-results-bucket/` URL as `DATABASE_URL`. Requires `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` in `.env`, and `@brainbox-labs/cli` >= 0.9.0 — run `npm update` if `brainbox --version` reports older. (Trino connection strings with `--dialect athena` also work if you're federating through an existing Trino cluster.)
 >
