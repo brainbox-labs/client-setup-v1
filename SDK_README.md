@@ -100,7 +100,7 @@ const traces  = await brain.recall.recall_traces({ entity: 'order', limit: 5 });
 const wiki    = await brain.recall.recall_wiki({ query: 'returns policy' });
 
 const trace   = await brain.recall.get_trace({ id: 'trc_abc' });
-const page    = await brain.recall.get_wiki_page({ id: 'wiki_xyz' });
+const page    = await brain.recall.get_wiki_page({ pageId: 'wiki_xyz' });
 
 const brief   = await brain.recall.research_task({
   question: 'Why did returns spike last week?',
