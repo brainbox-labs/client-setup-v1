@@ -95,15 +95,15 @@ const index   = await brain.recall.get_index();
 const recent  = await brain.recall.get_recent_changes();
 const learn   = await brain.recall.list_learnings();
 
-const domain  = await brain.recall.recall_domain({ query: 'orders' });
+const domain  = await brain.recall.recall_domain({ name: 'orders' });
 const traces  = await brain.recall.recall_traces({ entity: 'order', limit: 5 });
-const wiki    = await brain.recall.recall_wiki({ query: 'returns policy' });
+const wiki    = await brain.recall.recall_wiki({ q: 'returns policy' });
 
-const trace   = await brain.recall.get_trace({ id: 'trc_abc' });
+const trace   = await brain.recall.get_trace({ traceId: 'trc_abc' });
 const page    = await brain.recall.get_wiki_page({ id: 'wiki_xyz' });
 
 const brief   = await brain.recall.research_task({
-  question: 'Why did returns spike last week?',
+  intent: 'Why did returns spike last week?',
 });
 ```
 
