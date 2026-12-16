@@ -100,7 +100,7 @@ const traces  = await brain.recall.recall_traces({ entity: 'order', limit: 5 });
 const wiki    = await brain.recall.recall_wiki({ q: 'returns policy' });
 
 const trace   = await brain.recall.get_trace({ traceId: 'trc_abc' });
-const page    = await brain.recall.get_wiki_page({ id: 'wiki_xyz' });
+const page    = await brain.recall.get_wiki_page({ pageId: 'wiki_xyz' });
 
 const brief   = await brain.recall.research_task({
   intent: 'Why did returns spike last week?',
@@ -136,9 +136,9 @@ await brain.update.create_learning({
 });
 
 await brain.update.process_event({
-  kind: 'meeting',
-  source: 'granola:abc123',
-  body: '...',
+  text: 'Acme asked to move their renewal to Q3...',
+  eventType: 'meeting',
+  source: { type: 'granola', uri: 'https://notes.granola.ai/d/abc123', externalId: 'abc123' },
 });
 ```
 
