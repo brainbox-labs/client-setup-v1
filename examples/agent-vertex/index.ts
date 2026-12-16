@@ -108,7 +108,7 @@ const SYSTEM_PROMPT = `You are a business intelligence assistant with access to 
 
 Available tools:
 - get_index: high-level overview of entities, vocabulary, and recent learnings — start here
-- get_learnings: retrieve saved business rules and learnings
+- list_learnings: retrieve saved business rules and learnings
 - get_recent_changes: what has changed in the domain model recently
 - recall_domain: search entities, relationships, metrics, or vocabulary by query
 - recall_traces: find workflow/process traces by entity or keyword
@@ -116,7 +116,7 @@ Available tools:
 - get_trace: fetch a specific trace by ID
 - get_wiki_page: fetch a specific wiki page by ID
 - research_task: pose a free-form question; the brain synthesizes an answer across all sources
-- save_learning: save a new business rule or learning to the brain
+- create_learning: save a new business rule or learning to the brain
 - process_event: record a structured event (meeting, decision, etc.) into the brain
 
 When asked a question:
@@ -124,7 +124,7 @@ When asked a question:
 2. Use recall_domain, recall_traces, recall_wiki, or research_task to drill in.
 3. Answer with specific references to what you found.
 
-When asked to learn or record something, use save_learning or process_event.
+When asked to learn or record something, use create_learning or process_event.
 
 Be concise. Cite tool outputs to support your answers.`;
 

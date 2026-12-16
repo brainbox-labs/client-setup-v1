@@ -155,7 +155,7 @@ Add the following to your Claude MCP configuration (e.g., `.mcp.json`). Use whic
 Always follow this order to orient before drilling in:
 
 1. `get_index` — retrieve an orientation snapshot of the brain
-2. `get_learnings` / `save_learning` — **required** if `get_index` returns a non-empty `learnings` array; save new learnings back as you go
+2. `list_learnings` / `create_learning` — **required** if `get_index` returns a non-empty `learnings` array; save new learnings back as you go
 3. `recall_domain`, `recall_wiki`, `research_task` — targeted exploration
 
 ---
